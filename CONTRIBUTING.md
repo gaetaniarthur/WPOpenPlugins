@@ -16,6 +16,6 @@ python -m http.server 8080 --bind 127.0.0.1 --directory docs
 
 Open http://127.0.0.1:8080/ and /pt-br/. Check the language switch on a phone and desktop.
 
-Edit the bilingual text in [tools/build.py](tools/build.py) and styles in [site.css](docs/assets/site.css). Regenerate and commit the HTML and sitemap with your changes. A new project should include its repository, installation requirements, category, a tested action link and a practical guide in both languages.
+Edit the bilingual text in [tools/build.py](tools/build.py) and styles in [min.css](docs/assets/min.css). Regenerate and commit the HTML and sitemap with your changes. A new project should include its repository, installation requirements, category, a tested action link and a practical guide in both languages.
 
 Edite o conteúdo bilíngue no gerador e o visual no CSS. Gere novamente o HTML e o sitemap antes do commit. Para incluir um projeto, informe o repositório, requisitos, categoria, link de instalação testado e um guia prático nos dois idiomas.

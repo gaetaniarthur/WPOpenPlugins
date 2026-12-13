@@ -7,15 +7,6 @@ BASE = 'https://gaetaniarthur.github.io/WPOpenPlugins/'
 GH = 'https://github.com/gaetaniarthur/'
 REPO = GH+'WPOpenPlugins'
 pages = []
-def icon(name):
-    paths = {'seo':'M16 16l5 5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0M6 12l3-3 2 2 4-4',
-             'sentinel':'M12 2L3 6v6q0 6 9 10 9-4 9-10V6ZM8 12l3 3 5-6',
-             'speed':'M14 2L3 14h8l-1 8 11-13h-8Z',
-             'arrow':'M4 12h16m-7-7 7 7-7 7','out':'M5 19L19 5M6 5h13v13'}
-    size = 29 if name in plugins else 18
-    return f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{paths[name]}"/></svg>'
-
-github = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.2-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a12 12 0 0 1 6 0C17.5 4.8 18.5 5 18.5 5c.7 1.7.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7"/></svg>'
 plugins = {
 'seo':('SEO','SEO','SEO','v0.19.4',
 'Edit search previews, build structured data and track clicks with Search Console and GA4.',
@@ -57,70 +48,110 @@ guides = {
 'Separe a primeira visita das seguintes','No laboratório, limpe o cache apenas da página de teste e abra a URL. Anote a espera pelo documento e o cabeçalho de cache, se disponível. Recarregue cinco vezes e compare a mediana com cinco acessos sem cache de página. Uma CDN pode servir outra cópia. Registre qual camada respondeu.'),
 ('Check freshness','Edit the article title on staging. Reload as a visitor and check that the change appears. Confirm that signed-in views and personalized pages never appear in the public response before enabling the cache on the live site.',
 'Confira a atualização','Edite o título no laboratório. Recarregue como visitante e veja se o texto mudou. Antes de ativar o cache no site, confirme que telas autenticadas e páginas personalizadas nunca aparecem na resposta pública.')])}
+copy = {
+'speed':[
+('Make your site faster','Someone taps “Get a quote” on a phone. If the page takes too long, they may never reach your form. OpenSpeed helps the useful part of the page appear sooner.',
+'Start with a page that pays the bills.','Pick a product page, booking form or services page. Try it on your phone before you change anything. How long until you can read the price or press the button?',
+'OpenSpeed can put off loading images below the fold and delay scripts that compete with the first screen. After each change, submit the form or complete a test checkout. A faster page with a broken button costs you the same customer.'),
+('Deixe seu site mais rápido','Quem toca em “Pedir orçamento” no celular pode desistir antes de o formulário abrir. O OpenSpeed ajuda a carregar primeiro o que a pessoa precisa ver.',
+'Comece pela página que paga as contas.','Escolha uma página de serviço, um produto ou um formulário de reserva. Abra no celular antes de mudar qualquer coisa. Quanto tempo leva até conseguir ler o preço ou tocar no botão?',
+'O OpenSpeed pode adiar imagens fora da tela e scripts que disputam espaço com o conteúdo inicial. Depois de cada mudança, envie o formulário ou faça uma compra de teste. Um botão quebrado também custa um cliente.')],
+'sentinel':[
+('Make your site safer','A stolen password can give someone the keys to your site. OpenSentinel adds a second check at login and helps you spot changes you didn’t make.',
+'Would you notice a new administrator?','Imagine opening WordPress on Monday and finding an administrator you never added. Was it a colleague, an update or someone using a stolen account?',
+'OpenSentinel checks a second factor at sign-in and watches for changes to files and the database. It gives you evidence to investigate. Keep independent backups and test how to get back in if you lose your phone.'),
+('Deixe seu site mais seguro','Uma senha roubada pode entregar o controle do site a outra pessoa. O OpenSentinel exige uma segunda confirmação e ajuda a detectar mudanças que você não fez.',
+'Você perceberia um administrador novo?','Imagine abrir o WordPress na segunda-feira e encontrar uma conta de administrador que você nunca criou. Foi alguém da equipe, uma atualização ou um acesso indevido?',
+'O OpenSentinel verifica um segundo fator no login e acompanha alterações nos arquivos e no banco. Esses registros ajudam a investigar o que mudou. Mantenha backups independentes e teste como voltar a entrar se perder o celular.')],
+'seo':[
+('Get found on Google','You rewrote a page, but Google still sends visitors to an old link. OpenSEO helps fix broken paths and shows which searches bring people to your site.',
+'What happens after someone clicks?','A customer searches for a service in your neighborhood. The result shows your old business name. The link opens a page that no longer exists. Both problems can outlive a redesign.',
+'Use OpenSEO to update page titles and business details, point old addresses to the right pages and check your sitemap. Connect Search Console to see which queries lead to clicks. Search engines decide what to display.'),
+('Seja encontrado no Google','Você mudou uma página, mas o Google ainda manda visitantes para o link antigo. O OpenSEO ajuda a corrigir o caminho e mostra quais buscas trazem pessoas ao site.',
+'O que acontece depois do clique?','Um cliente procura seu serviço no bairro. O resultado mostra o nome antigo da empresa. O link abre uma página que deixou de existir. Os dois problemas podem continuar mesmo depois de uma reforma no site.',
+'Com o OpenSEO você atualiza títulos e dados da empresa, redireciona endereços antigos e confere o sitemap. Conecte o Search Console para descobrir quais pesquisas geram cliques. O buscador decide o que exibir.')]
+}
+story = [
+('Why we build free plugins',
+'When a small business pays for a faster website, the real goal is usually simpler. A customer should be able to book an appointment on the bus, with one hand and a weak signal.',
+'Now imagine the card on file expires. The site still loads, so nobody notices the plugin has stopped receiving updates. A few months later, a security fix comes out. On some plans, downloading that fix means paying for another year.',
+'The awkward part is that the code is still running. It still handles requests, writes files and has access to WordPress. Only the updates went away.',
+'That’s why we publish the source and the releases together. You can read the changes, download a fix or ask another developer to maintain a fork. There’s no license key to renew. You still need to back up your site, test updates and install them.'),
+('Por que fazemos plugins gratuitos',
+'Quando uma pequena empresa paga para ter um site mais rápido, o objetivo costuma ser bem simples. Um cliente precisa conseguir marcar um horário no ônibus, com uma mão só e o sinal ruim.',
+'Agora imagine que o cartão cadastrado venceu. O site continua abrindo, então ninguém percebe que as atualizações do plugin pararam. Meses depois, sai uma correção de segurança. Em alguns planos, para baixar a correção é preciso pagar mais um ano.',
+'O detalhe incômodo é que o código continua rodando. Continua recebendo requisições, gravando arquivos e acessando o WordPress. Só as atualizações pararam.',
+'É por isso que publicamos o código e as versões juntos. Você pode ler as mudanças, baixar uma correção ou pedir a outro desenvolvedor que mantenha uma cópia. Não há licença para renovar. Fazer backup, testar e instalar as atualizações continua sendo importante.')]
 def build(pt):
-    def t(a,b): return b if pt else a
-    lang=t('en','pt-BR')
+    def t(a,b):return b if pt else a
     home=t('','pt-br/')
-    def page(path,title,desc,body,kind='CollectionPage'):
+    lang=t('en','pt-BR')
+    logo=(OUT/'assets/plug.svg').read_text('utf8')
+    def page(path,title,description,content,kind,extra=None):
         here=home+path
         root='../'*here.count('/') or './'
         local=root+home
         url=BASE+here
         pages.append(url)
         alt=root+t('pt-br/','')+path
-        langs=''.join(f'<link rel="alternate" hreflang="{lng}" href="{BASE}{prefix}{path}">' for lng,prefix in [('en',''),('pt-BR','pt-br/'),('x-default','')])
-        brand=f'<a class="brand" href="{local}"><img src="{root}assets/mark.svg" alt="" width="36" height="36"><span>WP<b>Open</b>Plugins</span></a>'
-        data={'@context':'https://schema.org','@type':kind,'name':title,'url':url,'inLanguage':lang,'description':desc}
-        if kind=='Article': data.update(headline=title,author={'@type':'Person','name':'gaetaniarthur','url':GH.rstrip('/')})
+        links=''.join(f'<link rel="alternate" hreflang="{code}" href="{BASE}{pre}{path}">' for code,pre in [('en',''),('pt-BR','pt-br/'),('x-default','')])
+        schema={'@context':'https://schema.org','@type':kind,'url':url,'name':title,'description':description,'inLanguage':lang,**(extra or {})}
+        label=t('Dark mode','Modo escuro')
         out=OUT/here
-        out.mkdir(parents=True,exist_ok=True)
+        out.mkdir(exist_ok=True,parents=True)
         (out/'index.html').write_text(f'''<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} | WPOpenPlugins</title><meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{url}">{langs}
-<meta property="og:title" content="{html.escape(title)} | WPOpenPlugins"><meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:type" content="{'article' if kind=='Article' else 'website'}"><meta property="og:image" content="{BASE}assets/social.png">
-<link rel="icon" href="{root}assets/mark.svg"><link rel="stylesheet" href="{root}assets/site.css">
-<script type="application/ld+json">{json.dumps(data)}</script></head>
-<body><header><nav class="wrap">{brand}<div class="links"><a href="{local}#plugins">Plugins</a><a href="{local}#guides">{t('Guides','Guias')}</a><a href="{local}#contribute">{t('Contribute','Contribua')}</a>
-<a class="lang" hreflang="{t('pt-BR','en')}" href="{alt}">{t('PT-BR','EN')}</a><a class="btn" aria-label="GitHub" href="{REPO}">{github}<span>GitHub</span></a></div></nav></header>
-<main>{body.replace('ROOT/',root).replace('HOME/',local)}</main>
-<footer><div class="wrap">{brand}<a href="{REPO}/blob/main/SECURITY.md">{t('Security','Segurança')}</a><a href="{BASE}sitemap.xml">Sitemap</a><a href="{GH.rstrip('/')}">@gaetaniarthur ↗</a></div></footer></body></html>''',encoding='utf8')
-    cards=entries=''
-    for key,p in plugins.items():
+<html lang="{lang}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)} | WPOpenPlugins</title>
+<meta name="description" content="{html.escape(description)}">
+<link rel="canonical" href="{url}">{links}
+<link rel="icon" href="{root}assets/plug.svg"><link rel="stylesheet" href="{root}assets/min.css">
+<meta property="og:title" content="{html.escape(title)} | WPOpenPlugins"><meta property="og:description" content="{html.escape(description)}">
+<meta property="og:url" content="{url}"><meta property="og:type" content="{'article' if kind=='Article' else 'website'}">
+<meta property="og:image" content="{BASE}assets/social.png">
+<script type="application/ld+json">{json.dumps(schema)}</script></head>
+<body><header><label title="{label}" class="plug"><input type="checkbox" role="switch" aria-label="{label}">{logo}</label>
+<a href="{local}index.html" class="brand">WP<b>Open</b>Plugins</a>
+<nav><a href="{local}index.html#plugins">Plugins</a><a href="{local}index.html#guides">{t('Guides','Guias')}</a><a hreflang="{t('pt-BR','en')}" href="{alt}index.html">{t('PT-BR','EN')}</a><a href="{REPO}">GitHub ↗</a></nav></header>
+<main>{content.replace('HOME/',local)}</main>
+<footer><a href="{GH.rstrip('/')}">@gaetaniarthur</a><a href="{REPO}/blob/main/CONTRIBUTING.md">{t('Contribute','Contribuir')}</a><a href="{REPO}/blob/main/SECURITY.md">{t('Security','Segurança')}</a></footer>
+</body></html>''','utf8')
+    rows=articles=''
+    listing=[]
+    for i,key in enumerate(['speed','sentinel','seo'],1):
+        p=plugins[key]
         name='WP Open'+p[0]
         repo=GH+'WPOpen'+p[0]
-        label=p[1+pt]
-        desc=p[4+pt]
-        guide=guides[key]
-        heading=guide[1+pt]
-        link='guides/'+guide[0]+'/'
-        path='plugins/'+key+'/'
-        badge=f'<span class="symbol">{icon(key)}</span>'
-        cards+=f'''<a class="card {key}" href="{path}"><div class="row">{badge}<span class="tag">{label}</span></div>
-<h3>{name}</h3><p>{desc}</p><div class="go">{t('View plugin','Conhecer plugin')} {icon('arrow')}<span class="ver">{p[3]}</span></div></a>'''
-        entries+=f'<a class="entry {key}" href="{link}"><span class="tag">{label}</span>{heading}{icon("arrow")}</a>'
-        start=f'<div class="wrap"><article class="{key}"><a class="back" href="HOME/">← WPOpenPlugins</a><div class="tag">{badge}{label}</div>'
-        btn=t('Deployment guide','Guia de implantação') if key=='sentinel' else t('Download ZIP','Baixar ZIP')
-        page(path,name+' · '+label+t(' for WordPress',' para WordPress'),desc,start+f'''
-<h1>{name}</h1><p>{desc}</p><div class="actions"><a class="btn primary" href="{repo+p[8]}">{btn} {icon('out')}</a><a class="btn" href="{repo}">{github} GitHub</a></div>
-<h2>{t('Getting started','Primeiros passos')}</h2><p>{p[6+pt]}</p>
-<p><a href="{repo+t('','/blob/main/README.pt-BR.md')}">{t('Read the documentation','Ler a documentação')} ↗</a></p>
-<aside><p>{t('Field guide','Guia prático')} · <a href="HOME/{link}">{heading}</a></p></aside></article></div>''','WebPage')
-        content=''.join(f'<h2>{row[2*pt]}</h2><p>{row[2*pt+1]}</p>' for row in guide[3])
-        page(link,heading,guide[3][0][1+2*pt],start+f'<h1>{heading}</h1>{content}<aside><p><a href="HOME/{path}">{name} →</a></p></aside></article></div>','Article')
-    intro=t('Free, open-source plugins for SEO, security, performance and more. Choose the tools you need and explore the code behind them.','Plugins gratuitos e de código aberto para SEO, segurança, desempenho e muito mais. Escolha suas ferramentas e conheça o código.')
-    page('',t('Free Open Source WordPress Plugins','Plugins gratuitos e de código aberto para WordPress'),intro,f'''
-<div class="hero"><div class="wrap"><div><div class="kicker">{t('Open source · Community built','Código aberto · Comunidade')}</div>
-<h1>{t('WordPress plugins,','Plugins WordPress,')}<br><em>{t('open by design.','código aberto.')}</em></h1>
-<p class="lead">{intro}</p><div class="actions"><a class="btn primary" href="#plugins">{t('Explore plugins','Ver plugins')} {icon('arrow')}</a><a class="btn" href="#guides">{t('Read the guides','Ler os guias')}</a></div></div>
-<img class="art" src="ROOT/assets/stack.svg" width="520" height="404" alt=""></div></div>
-<section id="plugins" class="wrap"><div class="kicker">{t('The collection','A coleção')}</div><h2>{t('Choose your plugin','Escolha seu plugin')}</h2><div class="grid">{cards}</div></section>
-<div class="guides"><section id="guides" class="wrap"><div class="kicker">{t('Field notes','Na prática')}</div><h2>{t('WordPress guides','Guias de WordPress')}</h2>{entries}</section></div>
-<section class="wrap invite" id="contribute"><div><div class="kicker">{t('Contribute','Contribua')}</div><h2>{t('What should we build next?','O que vamos criar agora?')}</h2></div><div><p>{t('Suggest a plugin, share a test case or improve a guide. A clear description of a problem is a great first contribution.','Sugira um plugin, compartilhe um teste ou melhore um guia. Descrever bem um problema já é uma ótima primeira contribuição.')}</p>
-<div class="actions"><a class="btn primary" href="{REPO}/issues/new">{t('Share an idea','Enviar ideia')} {icon('out')}</a><a class="btn" href="{REPO}/blob/main/CONTRIBUTING.md">{t('How to help','Como ajudar')}</a></div></div></section>''')
+        claim,desc,hook,problem,answer=copy[key][pt]
+        plugin='plugins/'+key+'/'
+        g=guides[key]
+        guide='guides/'+g[0]+'/'
+        heading=g[1+pt]
+        listing.append({'@type':'ListItem','position':i,'url':BASE+home+plugin,'name':name})
+        rows+=f'<section class="row"><h3><a href="{plugin}index.html">{name}</a></h3><div><strong>{claim}</strong><p>{desc}</p></div></section>'
+        articles+=f'<li><a href="{guide}index.html">{heading}</a></li>'
+        back=f'<a class="back" href="HOME/index.html#plugins">← Plugins</a>'
+        action=t('Deployment guide','Como instalar no servidor') if key=='sentinel' else t('Download ZIP','Baixar ZIP')
+        page(plugin,name+' — '+claim,desc,f'''<article>{back}<h1>{name}</h1><p class="lead">{desc}</p>
+<h2>{hook}</h2><p>{problem}</p><p>{answer}</p>
+<h2>{t('Installation','Instalação')}</h2><p>{p[6+pt]}</p>
+<p><a href="{repo+p[8]}">{action} ↗</a> · <a href="{repo}">GitHub ↗</a></p>
+<h2>{t('Further reading','Leitura recomendada')}</h2><a href="HOME/{guide}index.html">{heading}</a></article>''','WebPage',
+        {'mainEntity':{'@type':'SoftwareApplication','name':name,'applicationCategory':'WordPress plugin','operatingSystem':'Linux' if key=='sentinel' else 'Cross-platform','url':repo,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}}})
+        text=''.join(f'<h2>{r[2*pt]}</h2><p>{r[1+2*pt]}</p>' for r in g[3])
+        page(guide,heading,g[3][0][1+2*pt],f'<article><a class="back" href="HOME/index.html#guides">← {t("Guides","Guias")}</a><h1>{heading}</h1>{text}<p><a href="HOME/{plugin}index.html">{name} →</a></p></article>','Article',{'headline':heading,'author':{'@type':'Person','name':'gaetaniarthur','url':GH.rstrip('/')}})
+    intro=t('Free, open-source WordPress plugins for performance, security and SEO. No annual fees.','Plugins gratuitos e de código aberto para WordPress. Desempenho, segurança e SEO sem anuidade.')
+    title=t('Free WordPress plugins','Plugins gratuitos para WordPress')
+    prose=''.join(f'<p>{s}</p>' for s in story[pt][1:])
+    page('',title+t(' for speed, security and SEO',' de desempenho, segurança e SEO'),intro,f'''
+<div class="intro"><h1>{t('Make your site faster, safer and easier to find','Deixe seu site mais rápido, seguro e fácil de encontrar')}<span>.</span></h1><p class="lead">{intro}</p></div>
+<section id="plugins"><h2>Plugins</h2>{rows}</section>
+<article class="story"><h2>{story[pt][0]}</h2>{prose}</article>
+<section id="guides"><h2>{t('WordPress guides','Guias de WordPress')}</h2><ul>{articles}</ul></section>
+<p class="note">{t('What keeps breaking on your site?','O que vive dando problema no seu site?')} <a href="{REPO}/issues/new">{t('Suggest a plugin','Sugira um plugin')} ↗</a></p>
+''','CollectionPage',{'mainEntity':{'@type':'ItemList','itemListElement':listing}})
+
 if __name__=='__main__':
     build(False)
     build(True)
-    (OUT/'.nojekyll').touch()
     (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in pages)+'</urlset>\n','utf8')
