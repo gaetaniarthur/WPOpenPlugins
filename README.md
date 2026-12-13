@@ -19,6 +19,7 @@ Choose a tool for the job at hand. Every project has its own repository, install
 | 🔵 **SEO** | [WP OpenSEO](https://github.com/gaetaniarthur/WPOpenSEO) | [Edit search snippets and manage redirects](https://gaetaniarthur.github.io/WPOpenPlugins/plugins/seo/) |
 | 🟣 **Security** | [WP OpenSentinel](https://github.com/gaetaniarthur/WPOpenSentinel) | [Protect logins and monitor the server](https://gaetaniarthur.github.io/WPOpenPlugins/plugins/sentinel/) |
 | 🟠 **Performance** | [WP OpenSpeed](https://github.com/gaetaniarthur/WPOpenSpeed) | [Optimize media, scripts and caching](https://gaetaniarthur.github.io/WPOpenPlugins/plugins/speed/) |
+| 🟢 **Code snippets** | [WP OpenSnippets](https://github.com/gaetaniarthur/WPOpenSnippets) | [Customize your site without editing your theme](https://gaetaniarthur.github.io/WPOpenPlugins/plugins/snippets/) |
 
 > Download plugin ZIPs from the individual projects. This repository contains the portal. OpenSentinel also requires Linux and nginx configuration.
 

@@ -19,6 +19,7 @@ Escolha a ferramenta que resolve seu problema. Cada projeto tem repositório, gu
 | 🔵 **SEO** | [WP OpenSEO](https://github.com/gaetaniarthur/WPOpenSEO) | [Editar prévias e gerenciar redirecionamentos](https://gaetaniarthur.github.io/WPOpenPlugins/pt-br/plugins/seo/) |
 | 🟣 **Segurança** | [WP OpenSentinel](https://github.com/gaetaniarthur/WPOpenSentinel) | [Proteger logins e monitorar o servidor](https://gaetaniarthur.github.io/WPOpenPlugins/pt-br/plugins/sentinel/) |
 | 🟠 **Desempenho** | [WP OpenSpeed](https://github.com/gaetaniarthur/WPOpenSpeed) | [Otimizar mídia, scripts e cache](https://gaetaniarthur.github.io/WPOpenPlugins/pt-br/plugins/speed/) |
+| 🟢 **Trechos de código** | [WP OpenSnippets](https://github.com/gaetaniarthur/WPOpenSnippets) | [Personalizar o site sem editar o tema](https://gaetaniarthur.github.io/WPOpenPlugins/pt-br/plugins/snippets/) |
 
 > Baixe os ZIPs nos projetos individuais. Este repositório contém o portal. O OpenSentinel também exige configuração do Linux e do nginx.
 

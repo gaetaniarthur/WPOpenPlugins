@@ -8,6 +8,12 @@ GH = 'https://github.com/gaetaniarthur/'
 REPO = GH+'WPOpenPlugins'
 pages = []
 plugins = {
+'snippets':('Snippets','Code snippets','Trechos de código','v2.2.0',
+'Add HTML, CSS and JavaScript to specific WordPress pages without editing your theme.',
+'Adicione HTML, CSS e JavaScript a páginas específicas do WordPress sem editar o tema.',
+'Use WordPress 6.5+ and PHP 8.1+ with mbstring. Download the release ZIP, then choose Plugins → Add New → Upload Plugin. Review imported snippets before activating them.',
+'Use WordPress 6.5+ e PHP 8.1+ com mbstring. Baixe o ZIP da versão e acesse Plugins → Adicionar plugin → Enviar plugin. Revise os trechos importados antes de ativá-los.',
+'/releases/download/v2.2.0/wp-opensnippets-2.2.0.zip'),
 'seo':('SEO','SEO','SEO','v0.19.4',
 'Edit search previews, build structured data and track clicks with Search Console and GA4.',
 'Edite prévias de busca, crie dados estruturados e acompanhe resultados com Search Console e GA4.',
@@ -27,6 +33,13 @@ plugins = {
 'Comece com o plugin para WordPress 6.5+ e PHP 8.1+. Envie o ZIP da versão e teste uma alteração por vez. O cache de páginas exige configuração do nginx. A minificação no servidor e o CSS crítico têm etapas próprias.',
 '/releases/download/v1.3.0/wp-openspeed-1.3.0.zip')}
 guides = {
+'snippets':('test-a-snippet','How to test a WordPress snippet before going live','Como testar um trecho de código antes de publicar no WordPress',[
+('Start with a visible change','On a staging site, create an HTML snippet in OpenSnippets. Add a short line such as “Bookings open on Monday.” Choose the position before the content and limit it to your booking page.',
+'Comece com uma mudança visível','Em uma cópia de testes, crie um trecho HTML no OpenSnippets. Escreva “As reservas abrem na segunda-feira.” Escolha a posição antes do conteúdo e limite a exibição à página de reservas.'),
+('Check two pages and two sessions','Save in test mode. As an administrator, check that the note appears once on the booking page and stays off checkout. In a private window, it should be absent on both pages.',
+'Confira duas páginas em duas sessões','Salve em modo de teste. Como administrador, confira se o aviso aparece uma vez na página de reservas e fica fora do checkout. Na janela anônima, ele deve estar ausente nas duas páginas.'),
+('Test removal too','Activate the snippet on staging. Refresh your page cache and check both pages while signed out. Now disable it, refresh the cache again and confirm the note disappears. Repeat on any CDN you use.',
+'Teste também a remoção','Ative o trecho na cópia de testes. Renove o cache de páginas e confira as duas páginas sem fazer login. Desative o trecho, renove o cache novamente e confirme que o aviso sumiu. Se usar uma CDN, confira também a cópia entregue por ela.')]),
 'seo':('changing-a-permalink','Changing a permalink without losing the trail','Como trocar um link permanente sem perder o caminho',[
 ('Record the old address','An article is moving from /news/coffee/ to /guides/coffee/. Save the original URL and its canonical link. Check which pages link to it and whether it already redirects. Keep a database backup before changing the slug.',
 'Registre o endereço antigo','Um artigo vai de /noticias/cafe/ para /guias/cafe/. Salve a URL original e o link canônico. Veja quais páginas apontam para ela e se já existe redirecionamento. Faça backup do banco antes de alterar o slug.'),
@@ -49,6 +62,13 @@ guides = {
 ('Check freshness','Edit the article title on staging. Reload as a visitor and check that the change appears. Confirm that signed-in views and personalized pages never appear in the public response before enabling the cache on the live site.',
 'Confira a atualização','Edite o título no laboratório. Recarregue como visitante e veja se o texto mudou. Antes de ativar o cache no site, confirme que telas autenticadas e páginas personalizadas nunca aparecem na resposta pública.')])}
 copy = {
+'snippets':[
+('Customize your site without editing your theme','Add HTML, CSS or JavaScript just where you need it. Test changes privately and bring back an earlier version if something breaks.',
+'Your booking calendar belongs on the booking page','A calendar can help a visitor book a call. Loading its script on every page makes everyone else download it too, including people trying to check out.',
+'With OpenSnippets, choose the pages that need the widget and leave checkout alone. Preview it as an administrator, then turn it on for visitors.'),
+('Personalize seu site sem editar o tema','Adicione HTML, CSS ou JavaScript só onde precisa. Teste antes de publicar e recupere a versão anterior se algo der errado.',
+'O calendário de reservas precisa aparecer no checkout?', 'Um calendário ajuda quem quer agendar uma conversa. Quando o script entra no site inteiro, até quem está finalizando uma compra precisa baixá-lo.',
+'Com o OpenSnippets, escolha as páginas que precisam do calendário e deixe o checkout de fora. Confira como administrador antes de mostrar o resultado aos visitantes.')],
 'speed':[
 ('Make your site faster','Someone taps “Get a quote” on a phone. If the page takes too long, they may never reach your form. OpenSpeed helps the useful part of the page appear sooner.',
 'Start with a page that pays the bills.','Pick a product page, booking form or services page. Try it on your phone before you change anything. How long until you can read the price or press the button?',
@@ -118,7 +138,7 @@ def build(pt):
 </body></html>''','utf8')
     rows=articles=''
     listing=[]
-    for i,key in enumerate(['speed','sentinel','seo'],1):
+    for i,key in enumerate(['speed','sentinel','seo','snippets'],1):
         p=plugins[key]
         name='WP Open'+p[0]
         repo=GH+'WPOpen'+p[0]
@@ -140,7 +160,7 @@ def build(pt):
         {'mainEntity':{'@type':'SoftwareApplication','name':name,'applicationCategory':'WordPress plugin','operatingSystem':'Linux' if key=='sentinel' else 'Cross-platform','url':repo,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}}})
         text=''.join(f'<h2>{r[2*pt]}</h2><p>{r[1+2*pt]}</p>' for r in g[3])
         page(guide,heading,g[3][0][1+2*pt],f'<article><a class="back" href="HOME/index.html#guides">← {t("Guides","Guias")}</a><h1>{heading}</h1>{text}<p><a href="HOME/{plugin}index.html">{name} →</a></p></article>','Article',{'headline':heading,'author':{'@type':'Person','name':'gaetaniarthur','url':GH.rstrip('/')}})
-    intro=t('Free, open-source WordPress plugins for performance, security and SEO. No annual fees.','Plugins gratuitos e de código aberto para WordPress. Desempenho, segurança e SEO sem anuidade.')
+    intro=t('Free, open-source WordPress plugins for performance, security, SEO and code snippets. No annual fees.','Plugins gratuitos e de código aberto para WordPress. Desempenho, segurança, SEO e trechos de código sem anuidade.')
     title=t('Free WordPress plugins','Plugins gratuitos para WordPress')
     prose=''.join(f'<p>{s}</p>' for s in story[pt][1:])
     page('',title+t(' for speed, security and SEO',' de desempenho, segurança e SEO'),intro,f'''
