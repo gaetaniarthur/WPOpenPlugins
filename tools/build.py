@@ -143,6 +143,7 @@ def build(pt):
         name='WP Open'+p[0]
         repo=GH+'WPOpen'+p[0]
         claim,desc,hook,problem,answer=copy[key][pt]
+        desc += t(' Compatible with Redis Object Cache and Elementor.', ' Compatível com Redis Object Cache e Elementor.')
         plugin='plugins/'+key+'/'
         g=guides[key]
         guide='guides/'+g[0]+'/'
